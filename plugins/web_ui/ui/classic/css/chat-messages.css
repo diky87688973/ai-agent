@@ -57,6 +57,9 @@ html[data-ui-theme="light"] .attach-thumb button:hover{background:#fff;box-shado
 .b.u>.msg-attach-strip{order:1;margin:0 0 2px;align-self:stretch}
 .msg-attach-strip{margin:2px 0 0;align-self:stretch}
 .msg-attach-thumb,.msg-attach-strip>img{width:72px;height:72px;object-fit:cover;border-radius:8px;margin:0 6px 6px 0;border:none;background:#111;cursor:zoom-in;vertical-align:top}
+/* 正文内联图与附件缩略图共用类名（点击预览靠它认目标），但正文图不是 72px 方图。
+   正文渲染里的行内 style 会被 `sanitizeRenderedHtml` 的白名单剥掉，尺寸只能在这里压。 */
+.b.a img.msg-attach-thumb{width:auto;height:auto;max-width:50%;object-fit:contain;margin:4px 0}
 .attach-lost-tip{margin:2px 0 8px;font-size:12px;opacity:.72;line-height:1.4}
 .img-lightbox{position:fixed;inset:0;z-index:10050}
 .img-lightbox.hidden{display:none}
