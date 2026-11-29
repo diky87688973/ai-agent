@@ -7,7 +7,6 @@
       "key": "engine",
       "kind": "text",
       "label": "合成引擎",
-      "default": "breeze",
       "hint": "breeze = 本地模型；edge = 网络合成。全部取值：breeze、edge"
     },
     {
@@ -20,14 +19,12 @@
       "key": "default_model",
       "kind": "text",
       "label": "默认模型",
-      "default": "breeze-tts-2-q4k",
       "hint": "当前只有 breeze-tts-2-q4k（约 2.36 GiB，常驻显存约 3.8 GiB）"
     },
     {
       "key": "server_port",
       "kind": "number",
       "label": "本地服务端口",
-      "default": "8137",
       "min": 1,
       "hint": "只绑 127.0.0.1；被占用时改这里"
     },
@@ -35,14 +32,12 @@
       "key": "startup_timeout",
       "kind": "number",
       "label": "启动等待上限（秒）",
-      "default": "20",
       "min": 1
     },
     {
       "key": "idle_timeout",
       "kind": "number",
       "label": "空闲回收（秒）",
-      "default": "600",
       "min": 0,
       "hint": "超时后停服释放显存；0 表示不回收"
     },
@@ -50,7 +45,6 @@
       "key": "cfg_scale",
       "kind": "text",
       "label": "指令引导强度",
-      "default": "3",
       "hint": "1–5，可填小数；1 = 关闭 guidance，2 = 折中，3 = 更贴合指令（实测更稳且语调起伏更大），越大越贴合但越慢"
     },
     {
@@ -71,14 +65,12 @@
       "key": "emotion",
       "kind": "text",
       "label": "情感档位",
-      "default": "平静",
       "hint": "拼进合成指令的情绪词，例如：平静、温和、愉悦、关切"
     },
     {
       "key": "edge_voice",
       "kind": "text",
       "label": "Edge 音色",
-      "default": "zh-CN-XiaoxiaoNeural",
       "hint": "只有 edge 引擎使用；本地模型不吃音色名"
     },
     {

@@ -174,7 +174,7 @@ fallback_to_edge = 1
 | `server_port` | 8137 | 1–65535 | 本地服务端口 |
 | `startup_timeout` | 20 | ≥1 | 拉起服务的等待上限 |
 | `idle_timeout` | 600 | ≥0；0 不回收 | 空闲停服秒数 |
-| `cfg_scale` | 2 | 1–5 | 指令引导强度 |
+| `cfg_scale` | 3.0（`DEFAULT_CFG_SCALE`） | 1–5 | 指令引导强度 |
 | `voice_desc` | 一位温柔清晰的年轻女性，声音柔和亲切 | 非空 | 上游未给音色诉求时的默认描述 |
 | `voice_id` | 空 | 已注册音色名 | 填了就锁定说话人；留空每句重新采样，音色会漂 |
 | `emotion` | 平静 | 自由文本 | 情感档位 |

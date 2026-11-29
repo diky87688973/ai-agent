@@ -58,10 +58,9 @@ class BreezeProvider(TTSProvider):
 
     name = "breeze"
 
-    def __init__(self, *, supervisor: Any, voice_desc: str,
-                 emotion: str = "", cfg_scale: float = 2.0,
-                 voice_id: str = "", temperature: float = 0.3,
-                 top_k: int = 20) -> None:
+    def __init__(self, *, supervisor: Any, voice_desc: str, cfg_scale: float,
+                 temperature: float, top_k: int,
+                 emotion: str = "", voice_id: str = "") -> None:
         self._supervisor = supervisor
         self._voice_desc = str(voice_desc or "").strip()
         self._emotion = str(emotion or "").strip()

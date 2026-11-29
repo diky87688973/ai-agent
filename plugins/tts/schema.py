@@ -15,6 +15,18 @@ from __future__ import annotations
 
 from typing import Dict, List, Mapping
 
+from .config import (
+    DEFAULT_CFG_SCALE,
+    DEFAULT_TEMPERATURE,
+    DEFAULT_TOP_K,
+    MAX_CFG,
+    MAX_TEMPERATURE,
+    MAX_TOP_K,
+    MIN_CFG,
+    MIN_TEMPERATURE,
+    MIN_TOP_K,
+)
+
 #: 拼接顺序固定，改顺序等于换音色，不允许按调用方意愿重排。
 DIMENSION_ORDER = ("gender", "age", "timbre", "persona", "pace", "emotion")
 
@@ -38,9 +50,9 @@ BASE_PARAMS: Dict[str, float] = {
     "pitch": 0.0,
     "speed": 1.25,
     "gain_db": 0.0,
-    "cfg_scale": 3.0,
-    "temperature": 0.9,
-    "top_k": 50.0,
+    "cfg_scale": DEFAULT_CFG_SCALE,
+    "temperature": DEFAULT_TEMPERATURE,
+    "top_k": float(DEFAULT_TOP_K),
 }
 
 #: 累加项的合法区间；采样参数不累加，取 personality 给的值再夹一次。
@@ -48,9 +60,9 @@ PARAM_LIMITS: Dict[str, tuple] = {
     "pitch": (-6.0, 6.0),
     "speed": (1.00, 2.00),
     "gain_db": (-6.0, 6.0),
-    "cfg_scale": (1.0, 5.0),
-    "temperature": (0.0, 2.0),
-    "top_k": (0.0, 100.0),
+    "cfg_scale": (MIN_CFG, MAX_CFG),
+    "temperature": (MIN_TEMPERATURE, MAX_TEMPERATURE),
+    "top_k": (float(MIN_TOP_K), float(MAX_TOP_K)),
 }
 
 #: 可累加的项；其余按「后写覆盖」处理。

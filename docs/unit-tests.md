@@ -1,6 +1,6 @@
 # 单元测试用例清单
 
-共 **2857** 个用例（`python -m unittest discover -s tests -p "test_*.py"`）。
+共 **2865** 个用例（`python -m unittest discover -s tests -p "test_*.py"`）。
 
 按测试文件分组；「测试目标」优先取方法 docstring，无则结合类 docstring 与方法名，再否则仅由方法名转写。
 
@@ -168,33 +168,34 @@
 157. [test_tts_provider_errors.py](#test_tts_provider_errorspy)（6）
 158. [test_tts_schema.py](#test_tts_schemapy)（15）
 159. [test_tts_service.py](#test_tts_servicepy)（7）
-160. [test_tts_voice_lab_config.py](#test_tts_voice_lab_configpy)（4）
-161. [test_ui_registry.py](#test_ui_registrypy)（7）
-162. [test_update.py](#test_updatepy)（26）
-163. [test_update_processes.py](#test_update_processespy)（3）
-164. [test_update_transaction.py](#test_update_transactionpy)（7）
-165. [test_usage_metrics.py](#test_usage_metricspy)（7）
-166. [test_version_stamp.py](#test_version_stamppy)（4）
-167. [test_visual_app_integration.py](#test_visual_app_integrationpy)（1）
-168. [test_visual_context_integration.py](#test_visual_context_integrationpy)（2）
-169. [test_visual_operator.py](#test_visual_operatorpy)（164）
-170. [test_visual_operator_2.py](#test_visual_operator_2py)（47）
-171. [test_visualization.py](#test_visualizationpy)（8）
-172. [test_visualization_browser.py](#test_visualization_browserpy)（7）
-173. [test_visualization_browser_extra.py](#test_visualization_browser_extrapy)（4）
-174. [test_visualization_extra.py](#test_visualization_extrapy)（5）
-175. [test_visualization_renderers.py](#test_visualization_rendererspy)（3）
-176. [test_wake_isolation.py](#test_wake_isolationpy)（3）
-177. [test_wake_scheduler.py](#test_wake_schedulerpy)（16）
-178. [test_web_auth.py](#test_web_authpy)（26）
-179. [test_web_frontend.py](#test_web_frontendpy)（6）
-180. [test_web_shell.py](#test_web_shellpy)（65）
-181. [test_web_ui_config.py](#test_web_ui_configpy)（24）
-182. [test_window_chrome_ui.py](#test_window_chrome_uipy)（2）
-183. [test_window_ops.py](#test_window_opspy)（39）
-184. [test_write_gate.py](#test_write_gatepy)（22）
-185. [test_write_path_keys_lifecycle.py](#test_write_path_keys_lifecyclepy)（4）
-186. [test_write_path_tools.py](#test_write_path_toolspy)（36）
+160. [test_tts_single_source.py](#test_tts_single_sourcepy)（8）
+161. [test_tts_voice_lab_config.py](#test_tts_voice_lab_configpy)（4）
+162. [test_ui_registry.py](#test_ui_registrypy)（7）
+163. [test_update.py](#test_updatepy)（26）
+164. [test_update_processes.py](#test_update_processespy)（3）
+165. [test_update_transaction.py](#test_update_transactionpy)（7）
+166. [test_usage_metrics.py](#test_usage_metricspy)（7）
+167. [test_version_stamp.py](#test_version_stamppy)（4）
+168. [test_visual_app_integration.py](#test_visual_app_integrationpy)（1）
+169. [test_visual_context_integration.py](#test_visual_context_integrationpy)（2）
+170. [test_visual_operator.py](#test_visual_operatorpy)（164）
+171. [test_visual_operator_2.py](#test_visual_operator_2py)（47）
+172. [test_visualization.py](#test_visualizationpy)（8）
+173. [test_visualization_browser.py](#test_visualization_browserpy)（7）
+174. [test_visualization_browser_extra.py](#test_visualization_browser_extrapy)（4）
+175. [test_visualization_extra.py](#test_visualization_extrapy)（5）
+176. [test_visualization_renderers.py](#test_visualization_rendererspy)（3）
+177. [test_wake_isolation.py](#test_wake_isolationpy)（3）
+178. [test_wake_scheduler.py](#test_wake_schedulerpy)（16）
+179. [test_web_auth.py](#test_web_authpy)（26）
+180. [test_web_frontend.py](#test_web_frontendpy)（6）
+181. [test_web_shell.py](#test_web_shellpy)（65）
+182. [test_web_ui_config.py](#test_web_ui_configpy)（24）
+183. [test_window_chrome_ui.py](#test_window_chrome_uipy)（2）
+184. [test_window_ops.py](#test_window_opspy)（39）
+185. [test_write_gate.py](#test_write_gatepy)（22）
+186. [test_write_path_keys_lifecycle.py](#test_write_path_keys_lifecyclepy)（4）
+187. [test_write_path_tools.py](#test_write_path_toolspy)（36）
 
 ## test_ai_cosplay_plugin.py
 
@@ -3623,6 +3624,21 @@
 | 5 | `StatusTest` | `test_status_exposes_engine_and_capabilities` | 覆盖「A class whose instances are single test cases」：status exposes engine and capabilities |
 | 6 | `SupervisorTest` | `test_idle_release_without_process_is_noop` | 覆盖「A class whose instances are single test cases」：idle release without process is noop |
 | 7 | `SupervisorTest` | `test_missing_files_are_reported_before_spawn` | 覆盖「A class whose instances are single test cases」：missing files are reported before spawn |
+
+## test_tts_single_source.py
+
+共 8 个用例。
+
+| # | 类 | 方法 | 测试目标 |
+|---:|---|---|---|
+| 1 | `ProviderFieldsTest` | `test_configured_values_reach_engine` | 覆盖「请求不带采样参数时，真正发出去的必须就是配置值」：configured values reach engine |
+| 2 | `ProviderFieldsTest` | `test_request_override_wins` | 覆盖「请求不带采样参数时，真正发出去的必须就是配置值」：request override wins |
+| 3 | `ProviderFieldsTest` | `test_sampling_parameters_are_required` | 覆盖「请求不带采样参数时，真正发出去的必须就是配置值」：sampling parameters are required |
+| 4 | `RequestDefaultTest` | `test_explicit_one_still_means_guidance_off` | 覆盖「A class whose instances are single test cases」：explicit one still means guidance off |
+| 5 | `RequestDefaultTest` | `test_unset_means_take_provider_value` | 覆盖「A class whose instances are single test cases」：unset means take provider value |
+| 6 | `SchemaSourceTest` | `test_base_params_come_from_config` | 覆盖「A class whose instances are single test cases」：base params come from config |
+| 7 | `SchemaSourceTest` | `test_limits_come_from_config` | 覆盖「A class whose instances are single test cases」：limits come from config |
+| 8 | `SettingsSchemaTest` | `test_no_default_literals` | 覆盖「A class whose instances are single test cases」：no default literals |
 
 ## test_tts_voice_lab_config.py
 

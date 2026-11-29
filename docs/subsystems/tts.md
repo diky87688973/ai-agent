@@ -133,7 +133,7 @@ holding VRAM.
 | `server_port` | 8137 | 1–65535 | Local server port |
 | `startup_timeout` | 20 | ≥1 | Seconds allowed for startup |
 | `idle_timeout` | 600 | ≥0; 0 disables | Idle seconds before stopping |
-| `cfg_scale` | 2 | 1–5 | Instruction guidance strength |
+| `cfg_scale` | 3.0 (`DEFAULT_CFG_SCALE`) | 1–5 | Instruction guidance strength |
 | `voice_desc` | sample description | non-empty | Default voice intent |
 | `voice_id` | empty | registered voice name | Pins the speaker; empty re-samples per sentence and the voice drifts |
 | `emotion` | 平静 | free text | Emotion preset |

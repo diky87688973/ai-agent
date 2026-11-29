@@ -10,6 +10,7 @@ from unittest import mock
 
 from agent.common.tts_contract import TTSRequest
 from plugins.tts.breeze_provider import BreezeProvider
+from plugins.tts.config import DEFAULT_CFG_SCALE, DEFAULT_TEMPERATURE, DEFAULT_TOP_K
 from plugins.tts.edge_provider import EdgeProvider
 
 
@@ -31,7 +32,9 @@ def _breeze(**kwargs) -> BreezeProvider:
     params = {"supervisor": _FakeSupervisor(),
               "voice_desc": "一位温柔清晰的年轻女性",
               "emotion": "平静",
-              "cfg_scale": 2.0}
+              "cfg_scale": DEFAULT_CFG_SCALE,
+              "temperature": DEFAULT_TEMPERATURE,
+              "top_k": DEFAULT_TOP_K}
     params.update(kwargs)
     return BreezeProvider(**params)
 

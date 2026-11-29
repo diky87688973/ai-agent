@@ -29,8 +29,9 @@ class TTSRequest:
     voice_id: str = ""
     instruction: str = ""
     speed: float = 1.0
-    cfg_scale: float = 1.0
-    #: 0 表示用 provider 配置里的值；这两个由音色参数表控制。
+    #: 0 表示未指定，取 provider（即插件配置）里的值；三项同一约定。
+    #: cfg_scale 的 1.0 是「关闭指令引导」，与「未指定」不是同一件事。
+    cfg_scale: float = 0.0
     temperature: float = 0.0
     top_k: int = 0
     #: 0 表示用 provider 默认种子；扫种子是同一句指令下改变音色的唯一旋钮。
