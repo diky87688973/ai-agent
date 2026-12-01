@@ -12,17 +12,26 @@ from agent.capabilities.registry import ToolPlugin
 from agent.core.error_report import report_error
 
 DEFAULT_LIMIT = 200
-_BINARY_SNIFF = "\x00"
+_BINARY_SNIFF = b"\x00"
+#: 判二进制只读头部这么多字节。读完全篇再判，等于让每个大文件白读一遍。
+_SNIFF_BYTES = 8192
+#: 超过这个大小不读：压缩库与覆盖率数据库都在这一档，内容也不适合逐行回传。
+MAX_FILE_BYTES = 1_000_000
+#: 命中行回传上限。压缩库一行能有三十万字符，原样回去会把上下文噎住。
+MAX_LINE_CHARS = 500
 
 
 def _iter_text_files(root: Path, scan: ScanScope,
                      skipped: Optional[Dict[str, int]] = None
                      ) -> Iterator[Tuple[Path, str]]:
-    """遍历 root 下文本文件，产出 (path, text)；坏文件与二进制不出现在结果里。
+    """遍历 root 下文本文件，产出 (path, text)；坏文件、二进制与超大文件不产出。
 
     `scan` 里的目录整枝剪掉：不进入、不读、不逐文件产出 ——
     这些目录下动辄成千上万文件，逐个过滤等于让「跳过」也付出全量遍历的代价。
-    `skipped` 传入字典时累计剪掉的目录数，供回执如实说明。
+    `skipped` 传入字典时累计剪掉的目录数与超大文件数，供回执如实说明。
+
+    顺序是 stat → 探头部 → 读全文：先比大小，超大文件连头部都不读；
+    再探头部判二进制，NUL 在头一段就能判出，不必读完整篇。
     """
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames.sort()
@@ -34,11 +43,21 @@ def _iter_text_files(root: Path, scan: ScanScope,
         for name in sorted(filenames):
             p = Path(dirpath) / name
             try:
-                text = p.read_text(encoding="utf-8", errors="replace")
+                if p.stat().st_size > MAX_FILE_BYTES:
+                    if skipped is not None:
+                        skipped["big"] = skipped.get("big", 0) + 1
+                    continue
+                with p.open("rb") as handle:
+                    head = handle.read(_SNIFF_BYTES)
             except OSError as exc:
                 report_error("agent.capabilities.builtin.grep_files._iter_text_files", exc)
                 continue
-            if _BINARY_SNIFF in text:
+            if _BINARY_SNIFF in head:
+                continue
+            try:
+                text = p.read_text(encoding="utf-8", errors="replace")
+            except OSError as exc:
+                report_error("agent.capabilities.builtin.grep_files._iter_text_files", exc)
                 continue
             yield p, text
 
@@ -65,6 +84,7 @@ class GrepFilesTool(ToolPlugin):
         "默认剪掉 .git/、__pycache__/ 与当前进程根目录下的 data/；"
         "要连它们一起搜时传 include_derived=true。"
         "不支持上下文、gitignore 和编码嗅探；单文件用 find_in_file 或 regex_locate，需要上下文用 file_search。"
+        "超过 1 MB 的文件不读，命中行超过 500 字符会截断。"
     )
     parameters = {
         "path": {"type": "string", "description": "搜索根目录，必须是目录；默认 ."},
@@ -124,7 +144,12 @@ class GrepFilesTool(ToolPlugin):
                 if len(matches) >= limit:
                     truncated = True
                     break
-                matches.append({"file": rel, "line": lineno, "text": line})
+                matches.append({
+                    "file": rel,
+                    "line": lineno,
+                    "text": (line if len(line) <= MAX_LINE_CHARS
+                             else line[:MAX_LINE_CHARS] + " …"),
+                })
             if truncated:
                 break
         return {
@@ -134,6 +159,7 @@ class GrepFilesTool(ToolPlugin):
             "count": len(matches),
             "truncated": truncated,
             "skipped_derived_dirs": int(skipped.get("dirs", 0)),
+            "skipped_big_files": int(skipped.get("big", 0)),
             "exclude": exclude,
             "include_derived": include_derived,
         }
