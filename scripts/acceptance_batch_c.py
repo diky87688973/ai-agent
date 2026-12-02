@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from agent.app import build_app  # noqa: E402
+from agent.capabilities.registry import DISABLED_TOOLS  # noqa: E402
 from agent.core.tool_call import ToolResult  # noqa: E402
 from agent.mechanisms.live_state import LiveState  # noqa: E402
 
@@ -74,6 +75,7 @@ class Acceptance:
 
     def scenario_1(self) -> None:
         print("\n场景① 模式与门控链路")
+        offline = {"run_command", "python_inline"} & DISABLED_TOOLS
         r = self.call("run_type", {})
         self.check("默认查询 auto", r.ok and r.data == {"run_type": "auto", "action": "query"}, str(r.data))
         r = self.call("run_type", {"run_type": "execute"})
@@ -98,10 +100,14 @@ class Acceptance:
         self.check("Plan 下预览仍放行（不写盘）", r.ok and bool(cid2) and (not f2.exists()))
         r = self.commit(cid2)
         self.check("Plan 提交被拒（ModeConflict）", (not r.ok) and ("ModeConflict" in str(r.error)), str(r.error))
-        r = self.call("run_command", {"command": "echo hi"})
-        self.check("Plan 命令被拒（ModeConflict）", (not r.ok) and ("ModeConflict" in str(r.error)), str(r.error))
-        r = self.call("python_inline", {"code": "print(1)"})
-        self.check("Plan 代码执行被拒（ModeConflict）", (not r.ok) and ("ModeConflict" in str(r.error)), str(r.error))
+        if offline:
+            print("  [SKIP] Plan 命令被拒（ModeConflict） — 工具已下线")
+            print("  [SKIP] Plan 代码执行被拒（ModeConflict） — 工具已下线")
+        else:
+            r = self.call("run_command", {"command": "echo hi"})
+            self.check("Plan 命令被拒（ModeConflict）", (not r.ok) and ("ModeConflict" in str(r.error)), str(r.error))
+            r = self.call("python_inline", {"code": "print(1)"})
+            self.check("Plan 代码执行被拒（ModeConflict）", (not r.ok) and ("ModeConflict" in str(r.error)), str(r.error))
 
         r = self.call("run_type", {"run_type": "auto"})
         self.check("切回 auto", r.ok and r.data["run_type"] == "auto", str(r.data))
@@ -109,8 +115,11 @@ class Acceptance:
         self.check("auto 后同一 ID 提交放行（快照未消费）", r.ok and f2.read_text(encoding="utf-8") == "beta", str(r.error))
         self.call("read_file", {"path": str(f2)})
         self.gate.review_done()
-        r = self.call("run_command", {"command": "echo hi"})
-        self.check("auto 命令放行", r.ok and r.data.get("exit_code") == 0, str(r.data))
+        if offline:
+            print("  [SKIP] auto 命令放行 — 工具已下线")
+        else:
+            r = self.call("run_command", {"command": "echo hi"})
+            self.check("auto 命令放行", r.ok and r.data.get("exit_code") == 0, str(r.data))
 
     # ── 场景 ② todo 生命周期 ───────────────────────────────
 

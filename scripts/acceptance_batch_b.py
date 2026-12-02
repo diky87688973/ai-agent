@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from agent.app import build_app  # noqa: E402
+from agent.capabilities.registry import DISABLED_TOOLS  # noqa: E402
 from agent.core.tool_call import ToolResult  # noqa: E402
 from agent.mechanisms import command_safety as cs  # noqa: E402
 
@@ -118,6 +119,11 @@ class Acceptance:
     # ── 运行 ───────────────────────────────────────────────
 
     def run(self) -> int:
+        offline = sorted({"run_command", "python_inline"} & DISABLED_TOOLS)
+        if len(offline) == 2:
+            print("=== 验收：命令执行两件（headless）===")
+            print(f"  跳过：{', '.join(offline)} 已进 DISABLED_TOOLS。")
+            return 0
         print("=== 验收：命令执行两件（headless）===")
         self.scenario_1()
         self.scenario_2()
