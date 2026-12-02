@@ -80,6 +80,11 @@ class ToolRegistryView:
         return [item for item in self._base.schemas() if self._allowed(str(item.get("name") or ""))]
 
 
+#: 临时下线的工具：不导出给模型、不按名解析、不进界面清单。
+#: 保留插件注册本身，装配形状不变；恢复只需从这里删名。
+DISABLED_TOOLS = frozenset({"run_command", "python_inline"})
+
+
 class ToolRegistry:
     """工具注册表：name → 插件实例；注册返回幂等 disposer。"""
 
@@ -162,12 +167,15 @@ class ToolRegistry:
         return removed
 
     def get(self, name: str) -> Optional[ToolPlugin]:
-        """按名解析插件；未注册返回 None（管道将其转为"未知工具"回灌）。"""
-        return self._plugins.get(str(name or "").strip())
+        """按名解析插件；未注册或已下线返回 None（管道将其转为"未知工具"回灌）。"""
+        key = str(name or "").strip()
+        if key in DISABLED_TOOLS:
+            return None
+        return self._plugins.get(key)
 
     def names(self) -> List[str]:
         """已注册工具名（排序后；诊断与 catalog 校验用）。"""
-        return sorted(self._plugins)
+        return sorted(name for name in self._plugins if name not in DISABLED_TOOLS)
 
     def schemas(self) -> List[Dict[str, Any]]:
         """导出模型可见的工具声明（按名称排序；快照与插件实例解耦）。"""
@@ -178,7 +186,8 @@ class ToolRegistry:
                 "parameters": dict(getattr(p, "parameters", {}) or {}),
                 "parallel_safe": bool(getattr(p, "parallel_safe", False)),
             }
-            for _, p in sorted(self._plugins.items())
+            for name, p in sorted(self._plugins.items())
+            if name not in DISABLED_TOOLS
         ]
 
     def display_list(self) -> List[Dict[str, str]]:
@@ -193,7 +202,8 @@ class ToolRegistry:
                 "label": str(getattr(p, "label", "") or ""),
                 "icon": str(getattr(p, "icon", "") or ""),
             }
-            for _, p in sorted(self._plugins.items())
+            for name, p in sorted(self._plugins.items())
+            if name not in DISABLED_TOOLS
         ]
 
     def dispose_all(self) -> None:

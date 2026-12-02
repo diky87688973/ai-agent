@@ -506,7 +506,7 @@
       }
     },
     {
-      "description": "在目录中快速搜索文本，返回路径、行号和命中内容。默认剪掉 .git/、__pycache__/ 与当前进程根目录下的 data/；要连它们一起搜时传 include_derived=true。不支持上下文、gitignore 和编码嗅探；单文件用 find_in_file 或 regex_locate，需要上下文用 file_search。",
+      "description": "在目录中快速搜索文本，返回路径、行号和命中内容。默认剪掉 .git/、__pycache__/ 与当前进程根目录下的 data/；要连它们一起搜时传 include_derived=true。不支持上下文、gitignore 和编码嗅探；单文件用 find_in_file 或 regex_locate，需要上下文用 file_search。超过 1 MB 的文件不读，命中行超过 500 字符会截断。",
       "display": {
         "icon": "🔎",
         "label": "目录快速搜索"
@@ -725,25 +725,6 @@
       }
     },
     {
-      "description": "在 Agent 进程内同步执行 Python 源码，不经过 shell、不创建子进程。适合纯数据处理与编排；需要外部命令、安装或长任务时用 run_command 或 background_task。执行无法硬中断。",
-      "display": {
-        "icon": "🐍",
-        "label": "前台同步执行 Python"
-      },
-      "name": "python_inline",
-      "parallel_safe": false,
-      "parameters": {
-        "code": {
-          "description": "完整 Python 源码",
-          "type": "string"
-        },
-        "cwd": {
-          "description": "执行前切换的工作目录",
-          "type": "string"
-        }
-      }
-    },
-    {
       "description": "读取文本文件；可选行区间（line_start/line_end）与 max_chars 截断。写盘后门控要求复核时调用本工具：只是确认落盘后的内容与行号，不使已解锁的 confirm_id 失效，确认无误后可继续 commit_write。",
       "display": {
         "icon": "📖",
@@ -946,37 +927,6 @@
         "review_type": {
           "description": "review 类型（默认 file）",
           "type": "string"
-        }
-      }
-    },
-    {
-      "description": "在前台同步执行一条 shell 命令，等待命令结束后返回 stdout、stderr 和 exit_code。适合短命令、交互命令、安装与构建；长任务、服务、并行或需取消轮询用 background_task。",
-      "display": {
-        "icon": "⚡",
-        "label": "前台同步执行命令"
-      },
-      "name": "run_command",
-      "parallel_safe": false,
-      "parameters": {
-        "command": {
-          "description": "单条 shell 命令，不写多行脚本",
-          "type": "string"
-        },
-        "cwd": {
-          "description": "工作目录；默认当前进程目录",
-          "type": "string"
-        },
-        "safe_mode": {
-          "description": "默认 true：禁止 [;&|`$><]；确需管道或重定向时显式 false",
-          "type": "boolean"
-        },
-        "shell": {
-          "description": "auto / cmd / powershell；默认 auto",
-          "type": "string"
-        },
-        "timeout_sec": {
-          "description": "超时秒数，默认 300；超时强杀进程树",
-          "type": "integer"
         }
       }
     },
