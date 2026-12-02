@@ -19,8 +19,8 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from agent.app import build_app  # noqa: E402
-from agent.capabilities.slot_binder import SlotBinder  # noqa: E402
 from agent.capabilities.registry import DISABLED_TOOLS  # noqa: E402
+from agent.capabilities.slot_binder import SlotBinder  # noqa: E402
 from agent.core.slot_spec import (  # noqa: E402
     HOST_OWNER,
     SlotSpec,
