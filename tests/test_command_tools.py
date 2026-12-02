@@ -183,6 +183,7 @@ class CommandSafetyUnitTest(unittest.TestCase):
             if proc.poll() is None:
                 proc.kill()
 
+@unittest.skip("run_command 已进 DISABLED_TOOLS，恢复时删本行")
 class CommandToolsTest(unittest.TestCase):
     """工具层：run_command（经管道唯一入口）。"""
 
@@ -269,6 +270,7 @@ class CommandToolsTest(unittest.TestCase):
         self.assertTrue(r.ok, msg=str(r.error))
         self.assertEqual(_norm(r.data["stdout"].strip()), _norm(str(self.root)))
 
+@unittest.skip("python_inline 已进 DISABLED_TOOLS，恢复时删本行")
 class PythonInlineTest(unittest.TestCase):
     """工具层：python_inline（经管道唯一入口）。"""
 

@@ -366,6 +366,7 @@ class ModeGateTest(_TaskToolsBase):
         r2 = self._call("commit_write", {"confirm_id": cid})
         self.assertTrue(r2.ok, msg=r2.error)
 
+    @unittest.skip("依赖 run_command / python_inline，两个工具已进 DISABLED_TOOLS")
     def test_plan_blocks_commands(self):
 
         self._call("run_type", {"run_type": "plan"})
